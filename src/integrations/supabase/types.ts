@@ -14,7 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      giveaway_entries: {
+        Row: {
+          automate_idea: string | null
+          created_at: string
+          email: string
+          giveaway: string
+          id: string
+          name: string
+        }
+        Insert: {
+          automate_idea?: string | null
+          created_at?: string
+          email: string
+          giveaway?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          automate_idea?: string | null
+          created_at?: string
+          email?: string
+          giveaway?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      intake_requests: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          tier: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+          tier?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          tier?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
