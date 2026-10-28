@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -96,6 +98,8 @@ const faq = [
 
 function Index() {
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-20 border-b bg-background/85 backdrop-blur">
@@ -108,6 +112,7 @@ function Index() {
             <a href="#pricing" className="hover:text-foreground">Distribution</a>
             <a href="#process" className="hover:text-foreground">Process</a>
             <a href="#faq" className="hover:text-foreground">FAQ</a>
+            <Link to="/giveaway" className="text-signal">Giveaway</Link>
             <a href="#intake" className="text-primary">Contact</a>
           </nav>
         </div>
@@ -233,26 +238,38 @@ function Index() {
           ) : (
             <form
               className="mt-10 space-y-5"
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                setSent(true);
+                const f = new FormData(e.currentTarget);
+                setBusy(true);
+                setErr("");
+                const { error } = await supabase.from("intake_requests").insert({
+                  name: String(f.get("name")).trim(),
+                  email: String(f.get("email")).trim(),
+                  tier: String(f.get("tier")),
+                  message: String(f.get("message")).trim(),
+                });
+                setBusy(false);
+                if (error) setErr("Couldn't send — try again in a moment.");
+                else setSent(true);
               }}
             >
               <div className="grid gap-5 md:grid-cols-2">
-                <input required placeholder="Name" className="rounded-sm border bg-card px-4 py-3 outline-none focus:border-primary" />
-                <input required type="email" placeholder="Email" className="rounded-sm border bg-card px-4 py-3 outline-none focus:border-primary" />
+                <input required name="name" maxLength={120} placeholder="Name" className="rounded-sm border bg-card px-4 py-3 outline-none focus:border-primary" />
+                <input required name="email" maxLength={255} type="email" placeholder="Email" className="rounded-sm border bg-card px-4 py-3 outline-none focus:border-primary" />
               </div>
-              <select className="w-full rounded-sm border bg-card px-4 py-3 outline-none focus:border-primary">
+              <select name="tier" className="w-full rounded-sm border bg-card px-4 py-3 outline-none focus:border-primary">
                 <option>Not sure yet — recommend something</option>
                 <option>Starter OS — $149</option>
                 <option>Life OS — $449</option>
                 <option>Professional OS — from $1,200</option>
                 <option>Custom / hardware</option>
               </select>
-              <textarea required rows={6} placeholder="What's the problem, and what would 'working' look like?" className="w-full rounded-sm border bg-card px-4 py-3 outline-none focus:border-primary" />
+              <textarea required name="message" maxLength={5000} rows={6} placeholder="What's the problem, and what would 'working' look like?" className="w-full rounded-sm border bg-card px-4 py-3 outline-none focus:border-primary" />
               <button className="rounded-sm bg-primary px-6 py-3 font-mono text-sm font-semibold text-primary-foreground glow-ember hover:bg-primary/90">
-                Send intake →
+                {busy ? "Sending…" : "Send intake →"}
               </button>
+              {err && <p className="text-sm text-destructive">{err}</p>}
             </form>
           )}
         </div>
