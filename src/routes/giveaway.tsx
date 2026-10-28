@@ -17,9 +17,9 @@ export const Route = createFileRoute("/giveaway")({
 });
 
 const prizes = [
-  ["Grand prize", "Card from the vault + one free workflow module build"],
-  ["2nd", "Graded-quality pull from the collection"],
-  ["3rd–5th", "Booster packs, shipped free"],
+  ["Grand prize", "Near-mint Magic: Reality Fracture card + one free workflow module build"],
+  ["2nd", "Pikachu card from the collection"],
+  ["3rd–5th", "Mystery mix: Marvel Topps, Superman and Yu-Gi-Oh! cards"],
 ];
 
 function Giveaway() {
@@ -42,7 +42,7 @@ function Giveaway() {
             Pull a card. <span className="text-primary">Win a build.</span>
           </h1>
           <p className="mt-6 text-muted-foreground">
-            Cards from my own collection, plus a free automation module for the grand prize winner.
+            Near-mint Magic, Pikachu, Marvel Topps, Superman and Yu-Gi-Oh! cards from my own collection, plus a free automation module for the grand prize winner.
             Free to enter, one entry per email, winners drawn at random.
           </p>
           <ul className="mt-10 space-y-4">
